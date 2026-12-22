@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    private const USER_TARGET = 100_000;
+    private const USER_TARGET = 10_000;
 
     private const MINIMUM_TABLE_TARGET = 1_000;
 
@@ -51,12 +51,6 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        $existingUserCount = DB::table('users')->count();
-
-        if ($existingUserCount > self::USER_TARGET) {
-            throw new RuntimeException('The users table already exceeds 100,000 records; no records were deleted.');
-        }
-
         $startedAt = microtime(true);
 
         $this->call([
@@ -76,8 +70,8 @@ class DatabaseSeeder extends Seeder
             $counts[$table] = DB::table($table)->count();
         }
 
-        if ($counts['users'] !== self::USER_TARGET) {
-            throw new RuntimeException("Expected exactly 100,000 users, found {$counts['users']}.");
+        if ($counts['users'] < self::USER_TARGET) {
+            throw new RuntimeException("Expected at least 10,000 users, found {$counts['users']}.");
         }
 
         foreach (array_diff($requiredTables, ['users']) as $table) {

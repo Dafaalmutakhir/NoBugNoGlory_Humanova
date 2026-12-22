@@ -17,7 +17,7 @@ return new class extends Migration
                 $table->string('nama');
                 $table->unsignedInteger('kuota_total');
                 $table->timestamp('pendaftaran_dibuka_pada');
-                $table->timestamp('pendaftaran_ditutup_pada');
+                $table->timestamp('pendaftaran_ditutup_pada')->nullable();
                 $table->date('tanggal_mulai');
                 $table->date('tanggal_selesai');
                 $table->timestamps();

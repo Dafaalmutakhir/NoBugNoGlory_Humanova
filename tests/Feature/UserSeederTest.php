@@ -16,15 +16,15 @@ class UserSeederTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $this->assertSame(100_000, DB::table('users')->count());
-        $this->assertSame(100_000, DB::table('users')->distinct()->count('email'));
-        $this->assertSame(100_000, DB::table('karyawan')->count());
+        $this->assertSame(10_000, DB::table('users')->count());
+        $this->assertSame(10_000, DB::table('users')->distinct()->count('email'));
+        $this->assertSame(10_000, DB::table('karyawan')->count());
         $this->assertSame(1_000, DB::table('departemen')->count());
         $this->assertSame(1_000, DB::table('jabatan')->count());
         $this->assertSame(1_000, DB::table('absensi')->count());
         $this->assertSame(1_000, DB::table('cuti')->count());
         $this->assertSame(1_000, DB::table('penggajian')->count());
-        $this->assertSame(205_000, DB::table('users')->count()
+        $this->assertSame(25_000, DB::table('users')->count()
             + DB::table('departemen')->count()
             + DB::table('jabatan')->count()
             + DB::table('karyawan')->count()
@@ -35,7 +35,7 @@ class UserSeederTest extends TestCase
         $this->assertSame(0, DB::table('users')->whereNull('name')->count());
         $this->assertSame(0, DB::table('users')->whereNull('password')->count());
         $this->assertTrue(Hash::check('password', DB::table('users')->value('password')));
-        $this->assertSame(100_000, DB::table('karyawan')->distinct()->count('nik'));
+        $this->assertSame(10_000, DB::table('karyawan')->distinct()->count('nik'));
 
         $this->assertSame(0, DB::table('karyawan as k')->leftJoin('users as u', 'u.id', '=', 'k.user_id')->whereNull('u.id')->count());
         $this->assertSame(0, DB::table('karyawan as k')->leftJoin('departemen as d', 'd.id', '=', 'k.departemen_id')->whereNull('d.id')->count());
@@ -56,8 +56,8 @@ class UserSeederTest extends TestCase
 
         $this->seed(DatabaseSeeder::class);
 
-        $this->assertSame(100_000, DB::table('users')->count());
-        $this->assertSame(100_000, DB::table('karyawan')->count());
+        $this->assertSame(10_000, DB::table('users')->count());
+        $this->assertSame(10_000, DB::table('karyawan')->count());
         $this->assertSame(1_000, DB::table('absensi')->count());
         $this->assertSame(1_000, DB::table('cuti')->count());
         $this->assertSame(1_000, DB::table('penggajian')->count());
